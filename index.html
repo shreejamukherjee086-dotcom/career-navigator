@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Path & Skill-Gap Navigator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container main-card">
+    <div class="brand-header">
+      <div class="logo-icon">⚡</div>
+      <h1>Career Path Navigator</h1>
+      <p class="subtitle">Discover role matches, salary ranges, and targeted skill gaps based on your background.</p>
+    </div>
+
+    <form action="/" method="POST" enctype="multipart/form-data" class="input-form">
+      <div class="form-group">
+        <label for="skills">
+          <span>Manual Skill Entry</span>
+          <small>Separate skills with commas</small>
+        </label>
+        <div class="input-wrapper">
+          <input type="text" id="skills" name="skills" placeholder="e.g. python, sql, react, docker, Machine Learning">
+        </div>
+      </div>
+
+      <div class="divider-container">
+        <span class="divider-line"></span>
+        <span class="divider-text">OR</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="resume">
+          <span>Upload Resume</span>
+          <small>Extract skills automatically (.txt file supported)</small>
+        </label>
+        <div class="upload-box">
+          <input type="file" id="resume" name="resume" accept=".txt,.pdf,.doc,.docx">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        <span>Analyze Match & Skill Gaps</span>
+        <span class="arrow">→</span>
+      </button>
+    </form>
+  </div>
+</body>
+</html>

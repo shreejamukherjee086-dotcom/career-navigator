@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Analysis Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <a href="/" class="back-link">← Analyze New Skills</a>
+      <h1>Career Match Insights</h1>
+      <p class="subtitle">Based on skills: 
+        <span class="skills-entered">
+          {% for skill in user_skills %}<span class="input-tag">{{ skill }}</span>{% endfor %}
+        </span>
+      </p>
+    </div>
+
+    <div class="results-grid">
+      {% for item in results %}
+      <div class="card {% if loop.first %}top-match{% endif %}">
+        {% if loop.first %}
+        <div class="top-badge">⭐ Top Recommendation</div>
+        {% endif %}
+        
+        <div class="card-header">
+          <h2>{{ item.role }}</h2>
+          <div class="match-badge">{{ item.match_percentage }}% Match</div>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: {{ item.match_percentage }}%;"></div>
+        </div>
+
+        {% if item.salary %}
+        <div class="salary-box">
+          <span class="label">Estimated Salary:</span>
+          <span class="value">{{ item.salary }}</span>
+        </div>
+        {% endif %}
+
+        <div class="section">
+          <h3>Matched Skills</h3>
+          <div class="tags-wrapper">
+            {% for skill in item.matched_skills %}
+            <span class="tag matched">✓ {{ skill }}</span>
+            {% else %}
+            <span class="none-text">None matched yet</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Skill Gaps to Bridge</h3>
+          <div class="tags-wrapper">
+            {% if item.missing_core %}
+              {% for skill in item.missing_core %}
+              <span class="tag missing-core">Core: {{ skill }}</span>
+              {% endfor %}
+            {% endif %}
+
+            {% if item.missing_optional %}
+              {% for skill in item.missing_optional %}
+              <span class="tag missing-optional">Optional: {{ skill }}</span>
+              {% endfor %}
+            {% endif %}
+
+            {% if not item.missing_core and not item.missing_optional %}
+              <span class="tag completed">🎉 All Core Skills Acquired!</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
